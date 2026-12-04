@@ -15,11 +15,30 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
 };
 
 const server = http.createServer((req, res) => {
-  let filePath = req.url === '/' ? '/index.html' : req.url.split('?')[0];
-  filePath = path.join(__dirname, filePath);
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(req.url === '/' ? '/index.html' : req.url.split('?')[0]);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400');
+    return;
+  }
+
+  // Evita path traversal (../) y que se sirvan archivos ocultos como .git/
+  const filePath = path.join(__dirname, path.normalize(urlPath));
+  const isInsideRoot = filePath.startsWith(__dirname + path.sep);
+  const hasHiddenSegment = urlPath.split('/').some(seg => seg.startsWith('.'));
+  if (!isInsideRoot || hasHiddenSegment) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    res.end('403');
+    return;
+  }
+
   const ext = path.extname(filePath);
   fs.readFile(filePath, (err, data) => {
     if (err) {

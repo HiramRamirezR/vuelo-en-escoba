@@ -31,14 +31,34 @@
     <div id="score-display">Puntos: <span id="score-value">0</span></div>
     <div id="hp-display"><span id="hp-value">❤️❤️❤️❤️❤️</span></div>
     <div id="altitude-display">Alt: <span id="altitude-value">0</span>m</div>
-    <div id="instructions">
-      ↑↓ acelerar/reversa · ←→ girar · W subir · S bajar · A D orbita
+    <div id="distance-display">Distancia: <span id="distance-value">0</span>m · Nivel <span id="level-value">1</span></div>
+    <div id="castle-compass">
+      <svg id="compass-arrow" viewBox="0 0 40 50" width="36" height="45" aria-hidden="true">
+        <path d="M20 0 L40 24 L28 24 L28 50 L12 50 L12 24 L0 24 Z" fill="#ffd700" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <div>Castillo: <span id="castle-dist">0</span>m</div>
     </div>
+    <div id="instructions">
+      ↑↓ acelerar/reversa · ←→ girar · W subir · S bajar · A D orbita · ESPACIO hechizo · M silencio
+    </div>
+  </div>
+
+  <div id="zone-display">Bosque oscuro</div>
+  <div id="status-display"></div>
+
+  <div id="boss-hud">🐉 Dragón: <span id="boss-hits">10</span>/10</div>
+
+  <div id="victory-screen">
+    <h1>¡Dragón derrotado!</h1>
+    <p>Puntaje: <span id="victory-score">0</span></p>
+    <p>Distancia: <span id="victory-distance">0</span>m</p>
+    <button id="victory-btn">SEGUIR VOLANDO</button>
   </div>
 
   <div id="game-over">
     <h1>Caíste</h1>
     <p>Puntaje final: <span id="final-score">0</span></p>
+    <p>Distancia recorrida: <span id="final-distance">0</span>m</p>
     <button id="restart-btn">REINTENTAR</button>
   </div>
 

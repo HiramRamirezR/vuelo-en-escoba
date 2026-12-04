@@ -10,6 +10,8 @@ export class Game {
     this.hitCooldown = 0;
     this.hp = 5;
     this.maxHp = 5;
+    this.shieldT = 0;   // segundos de escudo restantes
+    this.turboT = 0;    // segundos de turbo restantes
   }
 
   reset() {
@@ -34,12 +36,16 @@ export class Game {
     if (this.hitCooldown > 0) {
       this.hitCooldown -= deltaTime;
     }
+    if (this.shieldT > 0) this.shieldT -= deltaTime;
+    if (this.turboT > 0) this.turboT -= deltaTime;
 
     this.checkRingCollisions(playerPos, world, onRingCollect);
     this.updateHUD(playerPos.y);
   }
 
   takeDamage(amount) {
+    // Con escudo, el golpe se absorbe: cuenta como impacto pero no quita vida
+    if (this.shieldT > 0 && !this.gameOver) return true;
     if (this.hitCooldown > 0 || this.gameOver) return false;
     this.hp = Math.max(0, this.hp - amount);
     this.hitCooldown = 0.5;
@@ -59,8 +65,9 @@ export class Game {
 
       if (dist < ring.userData.radius) {
         world.collectRing(ring);
-        this.score += RING_SCORE;
-        this.flashScore(RING_SCORE);
+        const value = ring.userData.value ?? RING_SCORE;
+        this.score += value;
+        this.flashScore(value);
         if (onCollect) onCollect(ring);
       }
     }
@@ -113,6 +120,8 @@ export class Game {
     const hpEl = document.getElementById('hp-value');
     if (scoreEl) scoreEl.textContent = this.score;
     if (altEl) altEl.textContent = Math.round(altitude);
+    const distEl = document.getElementById('distance-value');
+    if (distEl) distEl.textContent = Math.round(this.distance);
     if (hpEl) hpEl.textContent = '❤️'.repeat(this.hp) + '🖤'.repeat(this.maxHp - this.hp);
   }
 }

@@ -82,6 +82,12 @@ export class World {
       const y = -0.5 + r3 * 12;
       const ring = createRing(x, y, z);
       ring.userData.ringId = `${cx},${cz},${i}`;
+      // Algunos anillos son dobles: valen más y se ven morados
+      if (seededRandom(seed + i * 11 + 203) < 0.15) {
+        ring.userData.value = 100;
+        ring.material.color.set(0xcc66ff);
+        ring.material.emissive.set(0x9933ff);
+      }
       this.scene.add(ring);
       objects.push(ring);
       this.rings.push(ring);
